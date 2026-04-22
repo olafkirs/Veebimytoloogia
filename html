@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Mütoloogiline pärimus | Eesti, Ingerimaa, Laadoga</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f0e8;
+            color: #2c1810;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 15px;
+        }
+        .maakond-section {
+            margin: 30px 0;
+        }
+        .maakond-title {
+            background: #8b4513;
+            color: #f5f0e8;
+            padding: 10px 15px;
+            font-size: 1.3em;
+            margin-bottom: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        td {
+            width: 33.33%;
+            vertical-align: top;
+            padding: 15px;
+            border: 1px solid #d4c5b0;
+        }
+        .piirkond-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #4a2511;
+            margin-bottom: 8px;
+        }
+        .allikas {
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #5c4033;
+        }
+        .viide {
+            font-family: monospace;
+            background: #f0e6d2;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .puudub {
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mütoloogiline pärimus</h1>
+    <p style="text-align:center; color:#666;">
+        Eesti Rahvaluule Arhiivi mütoloogiliste tekstide kataloog<br>
+        Hõlmab Eesti, Ingerimaa ja Laadoga piirkondi
+    </p>
+
+    <div class="maakond-section">
+        <div class="maakond-title">Eesti</div>
+        <table id="eesti-tabel">
+            <!-- Javascript genereerib siia read -->
+        </table>
+    </div>
+
+    <div class="maakond-section">
+        <div class="maakond-title">Ingerimaa</div>
+        <table id="ingeri-tabel"></table>
+    </div>
+
+    <div class="maakond-section">
+        <div class="maakond-title">Laadoga</div>
+        <table id="laadoga-tabel"></table>
+    </div>
+
+<script>
+// Andmed laetakse JSON-ist või kirjutatakse otse siia
+const andmed = { /* sinu JSON siin */ };
+
+function genereeriTabel(maakonnaAndmed, tabeliId) {
+    const tabel = document.getElementById(tabeliId);
+    let rida = document.createElement('tr');
+    let loendur = 0;
+    
+    maakonnaAndmed.forEach((piirkond, index) => {
+        const lahter = document.createElement('td');
+        
+        if (piirkond.allikad.length === 0) {
+            lahter.innerHTML = `
+                <div class="piirkond-name">${piirkond.piirkond}</div>
+                <div class="puudub">Arhiivis mütoloogilisi tekste ei leidu</div>
+            `;
+        } else {
+            let allikadHtml = piirkond.allikad.map(a => `
+                <div class="allikas">
+                    <span class="viide">${a.viide}</span><br>
+                    ${a.kogujad}. ${a.teema} ${a.aasta}
+                </div>
+            `).join('<hr style="border:0; border-top:1px solid #eee; margin:8px 0;">');
+            
+            lahter.innerHTML = `
+                <div class="piirkond-name">${piirkond.piirkond}</div>
+                ${allikadHtml}
+            `;
+        }
+        
+        rida.appendChild(lahter);
+        loendur++;
+        
+        // Iga 3. lahter teeb uue rea (nagu originaalis)
+        if (loendur % 3 === 0 || index === maakonnaAndmed.length - 1) {
+            tabel.appendChild(rida);
+            rida = document.createElement('tr');
+        }
+    });
+}
+
+// Käivita
+genereeriTabel(andmed.eesti, 'eesti-tabel');
+genereeriTabel(andmed.ingerimaa, 'ingeri-tabel');
+genereeriTabel(andmed.laadoga, 'laadoga-tabel');
+</script>
+</body>
+</html>
