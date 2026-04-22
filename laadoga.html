@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Laadoga mütoloogia - Veebimütoloogia</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="back-link">← Avaleht</a>
+        <h1>Laadoga piirkonna mütoloogia</h1>
+        <div id="user-info">
+            <span id="username"></span>
+            <button onclick="logout()">Logi välja</button>
+        </div>
+    </header>
+
+    <main class="piirkonna-leht">
+        <!-- KAART -->
+        <section class="kaart-pilt">
+            <img src="images/laadoga-kaart.jpg" alt="Laadoga kaart">
+        </section>
+
+        <!-- POSTITUSTE SEKTSIOON -->
+        <section class="postitused">
+            <h2>Postitused</h2>
+            
+            <!-- Uus postitus (ainult sisse logitud kasutajale) -->
+            <div id="new-post" style="display:none;">
+                <h3>Lisa uus postitus</h3>
+                <form id="post-form">
+                    <input type="text" id="post-title" placeholder="Pealkiri" required>
+                    <textarea id="post-content" placeholder="Kirjuta siia mütoloogia kohta..." required></textarea>
+                    <button type="submit" class="btn btn-primary">Postita</button>
+                </form>
+            </div>
+            
+            <!-- Postituste nimekiri -->
+            <div id="posts-list"></div>
+        </section>
+    </main>
+
+    <script>
+        // Kontrolli sisselogimist
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('username').textContent = user.username;
+            document.getElementById('new-post').style.display = 'block';
+        } else {
+            document.getElementById('user-info').innerHTML = '<a href="login.html">Logi sisse, et postitada</a>';
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            location.reload();
+        }
+
+        // Laadi postitused
+        function loadPosts() {
+            const posts = JSON.parse(localStorage.getItem('posts-laadoga') || '[]');
+            const container = document.getElementById('posts-list');
+            
+            if (posts.length === 0) {
+                container.innerHTML = '<p class="no-posts">Postitusi pole veel. Ole esimene!</p>';
+                return;
+            }
+            
+            container.innerHTML = posts.reverse().map(post => `
+                <div class="post">
+                    <h4>${post.title}</h4>
+                    <p class="post-meta">Autor: ${post.author} | ${post.date}</p>
+                    <p>${post.content}</p>
+                </div>
+            `).join('');
+        }
+
+        // Lisa uus postitus
+        document.getElementById('post-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const post = {
+                title: document.getElementById('post-title').value,
+                content: document.getElementById('post-content').value,
+                author: user.username,
+                date: new Date().toLocaleDateString('et-EE'),
+                id: Date.now()
+            };
+            
+            let posts = JSON.parse(localStorage.getItem('posts-laadoga') || '[]');
+            posts.push(post);
+            localStorage.setItem('posts-laadoga', JSON.stringify(posts));
+            
+            this.reset();
+            loadPosts();
+        });
+
+        loadPosts();
+    </script>
+</body>
+</html>

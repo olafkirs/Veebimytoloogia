@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Registreeru - Veebimütoloogia</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Loo konto</h2>
+        <form id="signup-form">
+            <label>Kasutajanimi:</label>
+            <input type="text" id="signup-username" required>
+            
+            <label>Email:</label>
+            <input type="email" id="signup-email" required>
+            
+            <label>Parool:</label>
+            <input type="password" id="signup-password" required>
+            
+            <button type="submit" class="btn btn-primary">Registreeru</button>
+        </form>
+        <p>Sul on juba konto? <a href="login.html">Logi sisse</a></p>
+        <a href="index.html" class="back-link">← Tagasi avalehele</a>
+    </div>
+
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = {
+                username: document.getElementById('signup-username').value,
+                email: document.getElementById('signup-email').value,
+                password: document.getElementById('signup-password').value,
+                id: Date.now()
+            };
+            
+            // Salvesta localStorage-sse (lihtne versioon)
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            alert('Konto loodud! Nüüd saad sisse logida.');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
