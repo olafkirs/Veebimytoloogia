@@ -1,0 +1,33 @@
+{
+  "eesti": [
+    {
+      "piirkond": "Virumaa",
+      "allikad": [
+        {"viide": "ERA I 7, 221 (1)", "kogujad": "M. J. Eisen", "aasta": "1888", "teema": "Kalevipoeg. Sõdalased ja hiiglased"},
+        {"viide": "ERA II 177, 2 (1)", "kogujad": "J. Kõrv", "aasta": "1930", "teema": "Põhjala jumalad. Taar, Tharapita"}
+      ]
+    },
+    {
+      "piirkond": "Saaremaa",
+      "allikad": [
+        {"viide": "ERA I 3, 75", "kogujad": "J. Hurt", "aasta": "1870", "teema": "Meri ja vee-vaimud. Näkk, Uku"}
+      ]
+    }
+  ],
+  "ingerimaa": [
+    {
+      "piirkond": "Soikola",
+      "allikad": [
+        {"viide": "SKVR I1 49", "kogujad": "D. E. Europaeus", "aasta": "1878", "teema": "Suur Tõll ja Piret. Vägilaslaulud"}
+      ]
+    }
+  ],
+  "laadoga": [
+    {
+      "piirkond": "Vadjala saar",
+      "allikad": [
+        {"viide": "SKVR I4 123", "kogujad": "A. R. Niemi", "aasta": "1887", "teema": "Jumalad ja vaimolendid. Päike, Kuu"}
+      ]
+    }
+  ]
+}
