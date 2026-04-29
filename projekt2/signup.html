@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Loo konto - Veebimytoloogia</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background: #f5f0e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .auth-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            color: #4a2511;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #5c4033;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #d4c5b0;
+            border-radius: 8px;
+            font-family: Georgia, serif;
+            font-size: 1em;
+        }
+        input:focus {
+            outline: none;
+            border-color: #8b4513;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #8b4513;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: Georgia, serif;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #a0522d;
+        }
+        .link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .link a {
+            color: #8b4513;
+        }
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .back a {
+            color: #666;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-box">
+        <h2>Loo konto</h2>
+        <form id="signup-form">
+            <label>Kasutajanimi</label>
+            <input type="text" id="signup-username" required>
+            <label>Email</label>
+            <input type="email" id="signup-email" required>
+            <label>Parool</label>
+            <input type="password" id="signup-password" required>
+            <button type="submit">Registreeru</button>
+        </form>
+        <div class="link">
+            <p>Sul on juba konto? <a href="login.html">Logi sisse</a></p>
+        </div>
+        <div class="back">
+            <a href="index.html">← Tagasi avalehele</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = {
+                username: document.getElementById('signup-username').value,
+                email: document.getElementById('signup-email').value,
+                password: document.getElementById('signup-password').value,
+                id: Date.now()
+            };
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.username === user.username)) {
+                alert('See kasutajanimi on juba võetud!');
+                return;
+            }
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Konto loodud! Nüüd saad sisse logida.');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
